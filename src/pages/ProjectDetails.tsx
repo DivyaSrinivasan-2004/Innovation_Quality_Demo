@@ -1,10 +1,11 @@
+
 import {
   useEffect,
   useRef,
   useState,
 } from 'react'
 
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router'
 
 import {
   ArrowUpRight,
@@ -22,6 +23,7 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 
+import consultationImage from '../assets/ctaBackground.png'
 import Reveal from '../components/Reveal'
 
 import { projects } from '../data/projects'
@@ -30,7 +32,7 @@ import type {
   GalleryImage,
 } from '../data/projects'
 
-import { services } from '../data/services'
+import { initialServices as services } from '../data/services'
 
 // ========================================
 // ANIMATION CONFIGURATION
@@ -456,10 +458,6 @@ function ProjectPhotograph({
           {' — '}
           {image.caption}
         </span>
-
-        <span className="hidden shrink-0 sm:block">
-          Illustrative image
-        </span>
       </figcaption>
     </figure>
   )
@@ -561,29 +559,25 @@ function ProjectConsultation() {
       className="
         relative isolate overflow-hidden
         border-t border-ink/10
-        bg-stone/30
+        bg-ink
         py-16 md:py-24 lg:py-28
       "
     >
       <ProjectCtaPattern />
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-0
-          bg-linear-to-r
-          from-transparent
-          via-paper/75
-          to-transparent
-        "
+      <img
+        src={consultationImage}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 -z-30 h-full w-full object-cover object-center"
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#171A14]/70" />
 
       <div className="site-container relative z-10">
         <div className="mx-auto w-full max-w-5xl text-center">
           <Reveal distance={15}>
             <div className="mb-6 flex justify-center">
-              <SectionLabel>
+              <SectionLabel light>
                 Start a Conversation
               </SectionLabel>
             </div>
@@ -600,12 +594,12 @@ function ProjectConsultation() {
                 text-[clamp(3rem,6.5vw,7rem)]
                 leading-[1.04]
                 tracking-[-0.05em]
-                text-ink
+                text-paper
               "
             >
               What would you
 
-              <span className="block italic text-muted">
+              <span className="block italic text-paper/90">
                 like to transform?
               </span>
             </h2>
@@ -616,7 +610,7 @@ function ProjectConsultation() {
               className="
                 mx-auto mt-6 max-w-xl
                 text-sm leading-[1.9]
-                text-muted md:text-base
+                text-paper/90 md:text-base
               "
             >
               Tell us what you're building,
@@ -638,11 +632,11 @@ function ProjectConsultation() {
                 className="
                   group inline-flex items-center
                   justify-between gap-8
-                  border border-ink bg-ink
+                  border border-paper bg-paper
                   px-6 py-4
-                  text-xs font-semibold text-paper
+                  text-xs font-semibold text-ink
                   transition-colors duration-500
-                  hover:bg-transparent hover:text-ink
+                  hover:bg-paper/90 hover:text-ink
                   sm:text-sm
                 "
               >
@@ -664,11 +658,11 @@ function ProjectConsultation() {
                 className="
                   group inline-flex items-center
                   justify-between gap-8
-                  border border-ink/60
+                  border border-paper/60
                   px-6 py-4
-                  text-xs font-semibold text-ink
+                  text-xs font-semibold text-paper
                   transition-colors duration-500
-                  hover:bg-ink hover:text-paper
+                  hover:bg-paper hover:text-ink
                   sm:text-sm
                 "
               >
@@ -782,14 +776,47 @@ function ProjectContent({
 
       <section
         className="
-          relative overflow-hidden
+          page-hero
           border-b border-ink/20
           bg-linen
-          pt-[calc(var(--header-height)+48px)]
-          pb-14 md:pb-20 lg:pb-24
         "
       >
-        <div className="site-container">
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 720 480"
+          preserveAspectRatio="xMaxYMid slice"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full text-muted opacity-15 md:w-2/3 md:opacity-25 lg:w-[55%]"
+          style={{ maskImage: 'linear-gradient(to right, transparent, black 75%)' }}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        >
+          {/* Drafting guides and dimension marks */}
+          <g strokeWidth="0.6" opacity="0.7">
+            <path d="M0 110H720M0 265H720M0 438H720M170 64V480M470 32V480M650 45V480" />
+            <path d="M158 83H662M165 88l10-10M465 88l10-10M645 88l10-10M686 98V450M681 115l10-10M681 270l10-10M681 443l10-10" />
+            <path strokeDasharray="6 6" d="M0 227L720 47M0 343L720 223M0 391L720 463" />
+          </g>
+
+          {/* Cantilevered roof, recessed glazing and terrace */}
+          <path strokeWidth="1.6" d="M58 213L470 110L750 180V206L470 141L58 235ZM470 110V141M20 340L470 265L750 312V330L470 288L20 356ZM470 265V288M0 391L470 438L750 410" />
+          <path d="M170 209V315M430 150V272M510 150V272M650 183V295M170 209L430 166L510 181L650 194M170 333V408M430 295V434M510 294V434M650 315V420M170 350L430 315L510 326L650 332" />
+          {Array.from({ length: 7 }, (_, index) => {
+            const x = 200 + index * 34
+            return (
+              <path
+                key={x}
+                strokeWidth="0.8"
+                d={`M${x} ${209 - (x - 170) * 43 / 260} V${340 - (x - 20) / 6} M${x} ${350 - (x - 170) * 35 / 260} V${391 + x / 10}`}
+              />
+            )
+          })}
+          <path d="M545 184V278M580 188V283M615 191V289M545 328V431M580 329V427M615 331V424M430 166V272M430 315V434" />
+        </svg>
+
+        <div className="site-container page-hero-content">
           <div className="mx-auto max-w-[1280px]">
 
             {/* BACK TO PORTFOLIO */}
@@ -809,7 +836,7 @@ function ProjectContent({
               <Link
                 to="/projects"
                 className="
-                  group relative mb-8
+                  group relative mb-4
                   inline-flex items-center gap-8
                   border-b border-ink pb-3
                   text-xs font-semibold text-ink
@@ -852,7 +879,7 @@ function ProjectContent({
 
             {/* PROJECT TITLE */}
 
-            <div className="mt-5 overflow-hidden">
+            <div className="mt-3 overflow-hidden">
               <motion.h1
                 initial={
                   reduceMotion
@@ -867,7 +894,7 @@ function ProjectContent({
                 }}
                 className="
                   font-heading
-                  text-[clamp(3rem,7.5vw,8.5rem)]
+                  text-[clamp(2.5rem,5.5vw,6rem)]
                   leading-[1.08]
                   tracking-[-0.055em]
                   text-ink pb-3
@@ -893,8 +920,8 @@ function ProjectContent({
                 ease,
               }}
               className="
-                mt-4 max-w-2xl
-                text-sm leading-[1.9]
+                mt-2 max-w-3xl
+                text-sm leading-relaxed
                 text-muted md:text-base
               "
             >
@@ -915,7 +942,7 @@ function ProjectContent({
                 delay: reduceMotion ? 0 : 0.7,
               }}
               className="
-                mt-10 flex items-center
+                mt-4 flex items-center
                 justify-between gap-4
               "
             >
@@ -1018,18 +1045,6 @@ function ProjectContent({
                   </h2>
                 </Reveal>
 
-                <Reveal delay={0.3} distance={15}>
-                  <p
-                    className="
-                      mt-6 text-xs
-                      leading-[1.8] text-muted
-                      md:text-sm
-                    "
-                  >
-                    Stock photography for illustration.
-                    This is not a completed IQ project.
-                  </p>
-                </Reveal>
               </div>
             </div>
           </div>
@@ -1364,7 +1379,7 @@ function ProjectContent({
                     distance={20}
                   >
                     <Link
-                      to={service.path}
+                      to={service.path ?? `/services/${service.slug}`}
                       className="
                         group flex items-center
                         gap-4 border-t border-paper/20
@@ -1441,26 +1456,8 @@ function ProjectContent({
                   gap-4 md:mb-8
                 "
               >
-                <Link
-                  to="/projects"
-                  className="
-                    group inline-flex
-                    items-center gap-3
-                    text-xs font-semibold text-ink
-                    md:text-sm
-                  "
-                >
-                  <ArrowLeft
-                    size={17}
-                    strokeWidth={1.5}
-                    className="
-                      transition-transform duration-300
-                      motion-safe:group-hover:-translate-x-1
-                    "
-                  />
-
-                  All Projects
-                </Link>
+                
+                  
 
                 <SectionLabel>
                   {`Next Project / ${nextProject.id}`}

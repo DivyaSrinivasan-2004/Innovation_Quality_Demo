@@ -241,7 +241,7 @@ export default function PrivacyPolicy() {
 
                     {/* LEFT CONTENTS SIDEBAR */}
 
-                    <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-start gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
+                    <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:flex lg:max-h-[calc(100dvh-var(--header-height)-3rem)] lg:flex-col lg:self-start">
 
                         <p className="text-[10px] font-semibold tracking-[0.25em] text-[#777568]">
                             DOCUMENT GUIDE
@@ -251,7 +251,7 @@ export default function PrivacyPolicy() {
                             Contents
                         </h2>
 
-                        <nav className="border-t border-[#CFCABE]">
+                        <nav aria-label="Privacy policy contents" className="border-t border-[#CFCABE] lg:min-h-0 lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
                             {privacySections.map((section, index) => (
                                 <a

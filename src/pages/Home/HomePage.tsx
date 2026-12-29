@@ -8,6 +8,7 @@ import architecturalSketch from "../../assets/architectural-sketch.png";
 import ProcessReveal from "../../components/ProcessReveal";
 import StartConversation from "./StartConversation";
 
+import EnquiryModal from "../../components/EnquiryModal";
 import Footer from "./Footer";
 
 import {
@@ -542,7 +543,7 @@ function HomePage() {
             <div className="h-[100px] bg-[#F8F6F1] sm:h-[120px] lg:h-[140px]" />
 
             {/* ================================== */}
-            {/* 02. ABOUT IQ + OUR VALUES */}
+            {/* 02. ABOUT IQ + OUR CRAFT */}
             {/* SHARED BACKGROUND SECTION */}
             {/* ================================== */}
 
@@ -638,14 +639,14 @@ function HomePage() {
 
 
                 {/* ================================== */}
-                {/* OUR VALUES */}
+                {/* OUR CRAFT */}
                 {/* ================================== */}
 
                 <div className="relative min-h-[650px] border-t border-white/30 px-6 py-24 sm:px-10 lg:px-14">
 
                     <div className="mx-auto grid max-w-[1600px] items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
-                        {/* Left - Values Content */}
+                        {/* Left - Craft Content */}
                         <div>
 
                             {/* Section Label */}
@@ -654,7 +655,7 @@ function HomePage() {
                                     <span className="h-px w-8 bg-white/70" />
 
                                     <span className="text-xs font-semibold tracking-[0.2em]">
-                                        WHAT GUIDES US
+                                        IN THE DETAILS
                                     </span>
                                 </div>
                             </Reveal>
@@ -662,27 +663,27 @@ function HomePage() {
                             {/* Heading */}
                             <Reveal delay={100}>
                                 <h2 className="font-serif text-6xl tracking-[-0.04em] sm:text-7xl lg:text-[88px]">
-                                    Our Values
+                                    Our Craft
                                 </h2>
                             </Reveal>
 
                             {/* Description */}
                             <Reveal delay={180}>
                                 <p className="mt-8 max-w-[570px] text-base leading-8 text-white/85 sm:text-lg">
-                                    We believe quality starts with careful preparation,
-                                    clear communication and choosing materials suited
-                                    to the job. We carry those values through from the
-                                    first conversation to the final checks.
+                                    A door that closes smoothly, a clean paint edge,
+                                    a cabinet that sits flush against the wall. These
+                                    details start with how we measure, prepare each
+                                    surface and check the fit as we work.
                                 </p>
                             </Reveal>
 
-                            {/* Values List */}
+                            {/* Craft List */}
                             <div className="mt-10 max-w-[600px]">
 
                                 {[
-                                    "Careful preparation",
-                                    "Clear communication",
-                                    "Materials that suit the job",
+                                    "Precise measurements",
+                                    "Thorough surface preparation",
+                                    "A final check for fit and finish",
                                 ].map((value, index) => (
 
                                     // Each value appears individually while scrolling
@@ -711,7 +712,7 @@ function HomePage() {
                         </div>
 
 
-                        {/* Right - Values Image */}
+                        {/* Right - Craft Image */}
                         <Reveal>
                             <div className="relative">
                                 <img
@@ -773,7 +774,7 @@ function HomePage() {
                     </div>
 
                     {/* Service Cards */}
-                    <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+                    <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-3 md:gap-5 lg:gap-10">
 
                         {[
                             {
@@ -801,44 +802,32 @@ function HomePage() {
                                 key={service.title}
                                 data-reveal
                                 style={{ transitionDelay: `${index * 130}ms` }}
-                                className="group block"
+                                className="group mx-auto block w-full max-w-md text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:even:mt-12 lg:even:mt-20"
                             >
 
-                                {/* Image */}
-                                <div className="relative aspect-[4/3] overflow-hidden bg-[#E8E5DC]">
-                                    <img
-                                        src={service.image}
-                                        alt={service.title}
-                                        loading="lazy"
-                                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                                    />
-                                </div>
-
-                                {/* Card Content */}
-                                <div className="mt-5">
-
-                                    <div className="mb-2 flex items-center justify-between">
-                                        <span className="text-[10px] font-semibold tracking-[0.17em] text-[#777568]">
-                                            0{index + 1} / SERVICE
-                                        </span>
-
-                                        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#BDBBAD] transition-all duration-300 group-hover:bg-[#26271F] group-hover:text-white">
-                                            <ArrowUpRight size={19} />
-                                        </span>
+                                <div className="relative mb-10">
+                                    <div className="aspect-[4/5] overflow-hidden rounded-t-[50%_40%] bg-stone">
+                                        <img
+                                            src={service.image}
+                                            alt={service.title}
+                                            loading="lazy"
+                                            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out group-hover:scale-105 group-focus-visible:scale-105"
+                                        />
                                     </div>
-
-                                    <h3 className="max-w-[90%] font-serif text-3xl leading-[1.05] tracking-tight sm:text-4xl">
-                                        {service.title}
-                                    </h3>
-
-                                    <p className="mt-3 max-w-[350px] text-sm leading-6 text-[#777568]">
-                                        {service.description}
-                                    </p>
-
-                                    <div className="mt-6 border-t border-[#C9C6BA]" />
-
+                                    <span className="absolute -bottom-7 left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-full border-4 border-linen bg-ink text-paper transition-colors group-hover:bg-muted group-focus-visible:bg-muted">
+                                        <ArrowUpRight aria-hidden="true" size={21} className="motion-safe:transition-transform motion-safe:group-hover:rotate-45" />
+                                    </span>
                                 </div>
 
+                                <span className="text-[10px] font-semibold tracking-[0.17em] text-muted">
+                                    0{index + 1} / SERVICE
+                                </span>
+                                <h3 className="mt-3 text-balance font-heading text-[clamp(1.65rem,2.75vw,2.75rem)] leading-[1.1] tracking-tight">
+                                    {service.title}
+                                </h3>
+                                <p className="mx-auto mt-3 max-w-[350px] text-pretty text-sm leading-6 text-muted">
+                                    {service.description}
+                                </p>
                             </Link>
 
                         ))}
@@ -851,7 +840,37 @@ function HomePage() {
 
 
             {/* Portfolio Section */}
-            <section className="overflow-hidden bg-[#F8F6F1] px-6 py-16 text-[#26271F] sm:px-10 lg:px-14 lg:py-24">
+            <section className="relative isolate overflow-hidden bg-[#F8F6F1] px-6 py-16 text-[#26271F] sm:px-10 lg:px-14 lg:py-24">
+                {/* Architectural arches and drafting guides */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 text-muted opacity-10 md:opacity-[0.16]">
+                    {[
+                        "right-[-8%] top-0 w-[85%] md:w-[60%]",
+                        "bottom-0 left-[-12%] w-[78%] rotate-180 md:w-[48%]",
+                    ].map((position) => (
+                        <svg
+                            key={position}
+                            viewBox="0 0 760 580"
+                            className={`absolute ${position}`}
+                            fill="none"
+                            stroke="currentColor"
+                            focusable="false"
+                        >
+                            <path d="M0 42H760M0 320H760M82 0V580M638 0V580" strokeWidth="0.7" />
+                            <path d="M360 0V580M25 0V580M0 385H760" strokeDasharray="5 8" />
+                            <path d="M70 18H650M76 24l12-12M354 24l12-12M632 24l12-12M58 30V332M52 48l12-12M52 326l12-12" />
+                            {Array.from({ length: 9 }, (_, index) => {
+                                const r = 278 - index * 13
+                                return (
+                                    <path
+                                        key={r}
+                                        d={`M${360 - r} 580V320a${r} ${r} 0 0 1 ${2 * r} 0V580`}
+                                        strokeWidth={index === 0 || index === 8 ? 1.6 : 1}
+                                    />
+                                )
+                            })}
+                        </svg>
+                    ))}
+                </div>
 
                 {/*
     Illustrative projects for the initial design.
@@ -957,7 +976,7 @@ function HomePage() {
 
                         <ProcessReveal delay={250}>
                             <Link
-                                to="/about"
+                                to="/our-process"
                                 className="group inline-flex w-fit items-center gap-8 border-b border-[#26271F] pb-4 text-sm font-semibold transition-all duration-300 hover:gap-11"
                             >
                                 Explore Our Process
@@ -1309,6 +1328,7 @@ function HomePage() {
 
             {/* Footer */}
             <Footer />
+            <EnquiryModal />
             {/* Floating WhatsApp Button */}
             <a
                 href="https://wa.me/91XXXXXXXXXX"

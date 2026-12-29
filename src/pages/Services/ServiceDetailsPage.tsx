@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 import {
   ArrowLeft,
-  ArrowUpRight,
+  ArrowUpRight, 
   Building2,
   Paintbrush,
   Layers,
@@ -24,6 +24,7 @@ import {
 import { getPublicServices } from "../../services/servicesApi";
 import type { Service } from "../../types/service.types";
 import ProcessReveal from "../../components/ProcessReveal";
+import ServiceProjects from "./components/ServiceProjects";
 import Footer from "../Home/Footer";
 
 interface ServiceContent {
@@ -410,16 +411,16 @@ export default function ServiceDetailsPage() {
 
         {/* 02 — HOW WE CAN HELP */}
 
-        <section className="bg-paper px-6 py-16 sm:px-10 md:py-24 lg:px-14 lg:py-28">
+        <section className="bg-paper px-6 pt-16 pb-8 sm:px-10 md:pt-24 md:pb-12 lg:px-14 lg:pt-28 lg:pb-16">
 
-          <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:gap-20">
+          <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
 
             {/* Service Image */}
 
             <figure className="min-w-0">
 
               <ProcessReveal className="group relative overflow-hidden bg-linen">
-                <div className="aspect-[5/4] overflow-hidden">
+                <div className="aspect-[5/4] overflow-hidden lg:aspect-[7/5]">
                   <img
                     src={service.image}
                     alt={service.imageAlt || service.title}
@@ -509,57 +510,44 @@ export default function ServiceDetailsPage() {
 
         {/* 03 — OUR PROCESS */}
 
-        <section className="border-y border-ink/15 bg-linen px-6 py-12 sm:px-10 lg:px-14 lg:py-10">
+        <section
+          aria-labelledby="service-process-heading"
+          className="border-y border-ink/15 bg-linen/60 px-6 py-8 text-ink sm:px-10 lg:px-14 lg:py-5"
+        >
+          <div className="mx-auto grid max-w-[1600px] items-center gap-y-6 lg:grid-cols-[38%_1fr]">
+            <h2
+              id="service-process-heading"
+              className="text-balance font-heading text-3xl leading-tight tracking-[-0.045em] sm:text-4xl lg:pr-5 lg:text-[clamp(1.375rem,2.15vw,2.35rem)]"
+            >
+              A clear process.{" "}
+              <span className="italic">A considered result.</span>
+            </h2>
 
-          <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-[1.05fr_2.95fr] lg:gap-6">
-
-            <ProcessReveal className="lg:pr-5">
-              <h2 className="font-heading text-3xl leading-tight sm:text-4xl lg:whitespace-nowrap lg:text-[36px]">
-                A clear process.
-                <span className="ml-2 italic text-muted">
-                  A considered result.
-                </span>
-              </h2>
-            </ProcessReveal>
-
-            <div className="grid grid-cols-2 border-l border-ink/15 lg:grid-cols-4">
-
-              {processSteps.map((step, index) => (
-                <ProcessReveal
+            <ol className="grid grid-cols-2 gap-y-5 sm:grid-cols-4 lg:border-l lg:border-ink/15">
+              {processSteps.map((step) => (
+                <li
                   key={step.number}
-                  delay={index * 100}
+                  className="flex items-start gap-2 border-ink/15 px-3 py-1 odd:pl-0 even:border-l sm:border-l sm:first:border-l-0 sm:odd:pl-3 sm:first:pl-0 lg:py-1.5 lg:first:pl-5 xl:gap-3 xl:px-5 xl:odd:pl-5 xl:first:pl-8"
                 >
-                  <div className="h-full border-b border-r border-ink/15 px-4 py-5 last:border-r-0 sm:px-5 lg:border-b-0 lg:px-4 lg:py-4">
-
-                    <div className="flex items-start gap-3">
-
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/20 text-sm">
-                        {step.number}
-                      </span>
-
-                      <div>
-                        <h3 className="text-base font-semibold leading-6">
-                          {step.title}
-                        </h3>
-
-                        <p className="mt-2 max-w-[190px] text-sm leading-[1.6] text-muted">
-                          {step.description}
-                        </p>
-                      </div>
-
-                    </div>
-
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-ink/20 text-xs font-semibold xl:size-9 xl:text-sm">
+                    {step.number}
+                  </span>
+                  <div className="pt-1 xl:pt-1.5">
+                    <h3 className="font-body text-sm font-bold leading-5 xl:text-base">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-ink/80 2xl:text-sm">
+                      {step.description}
+                    </p>
                   </div>
-                </ProcessReveal>
+                </li>
               ))}
-
-            </div>
-
+            </ol>
           </div>
         </section>
 
         {/* 04 — RECENT PROJECTS */}
-        {/* Add actual matching project data when available. */}
+        <ServiceProjects service={service} />
 
         {/* 05 — CONSULTATION CTA */}
 

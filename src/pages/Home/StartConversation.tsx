@@ -27,7 +27,7 @@ export default function StartConversation() {
                 <div className="relative mx-auto flex min-h-[460px] max-w-[1600px] flex-col justify-center 
                 px-6 py-16 sm:min-h-[500px] sm:px-10 lg:px-14 lg:py-20">
 
-                    <ProcessReveal>
+                    <ProcessReveal className="flex flex-col items-center text-center">
 
                         {/* Label */}
                         <div className="mb-8 flex items-center gap-3">
@@ -53,7 +53,7 @@ export default function StartConversation() {
                         </p>
 
                         {/* CTA Buttons */}
-                        <div className="mt-9 flex flex-wrap items-center gap-4">
+                        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
 
                             {/* Primary Button */}
                             <Link

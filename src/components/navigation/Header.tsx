@@ -117,10 +117,10 @@ function Header() {
                 {/* Desktop Quote Button */}
                 <div className="hidden items-center lg:flex">
                     <Link
-                        to="/contact"
+                        to="/enquiry"
                         className="flex items-center gap-5 bg-[#26271F] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#605E52]"
                     >
-                        Enqiury Now
+                        Enquiry Now
                         <ArrowUpRight size={19} />
                     </Link>
                 </div>
@@ -171,7 +171,7 @@ function Header() {
                     ))}
 
                     <Link
-                        to="/contact"
+                        to="/enquiry"
                         onClick={() => setIsMenuOpen(false)}
                         className="mt-6 flex items-center justify-between bg-[#26271F] px-5 py-4 text-white"
                     >

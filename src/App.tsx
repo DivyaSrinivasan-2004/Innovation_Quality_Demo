@@ -3,6 +3,15 @@ import { Routes, Route } from "react-router";
 
 import MainLayout from "./layouts/MainLayout";
 
+import Enquiry from "./pages/Enquiry";
+import Blogs from "./pages/Blogs";
+import BlogDetails from "./pages/BlogDetails";
+import OurProcess from "./pages/OurProcess";
+import Projects from "./pages/Projects";
+import ProjectDetails from "./pages/ProjectDetails";
+import Footer from "./pages/Home/Footer";
+import Contact from "./pages/Contact";
+import About from "./pages/About";
 import HomePage from "./pages/Home/HomePage";
 import ServicesPage from "./pages/Services/ServicesPage";
 import ServiceDetailsPage from "./pages/Services/ServiceDetailsPage";
@@ -25,45 +34,17 @@ function App() {
         />
 
         {/* Other Website Pages */}
-        <Route
-          path="/about"
-          element={
-            <PlaceholderPage
-              title="About Us"
-              description="Learn more about IQ and our commitment to quality."
-            />
-          }
-        />
+        <Route path="/about" element={<About />} />
+        <Route path="/our-process" element={<OurProcess />} />
+        <Route path="/enquiry" element={<Enquiry />} />
 
-        <Route
-          path="/contact"
-          element={
-            <PlaceholderPage
-              title="Contact Us"
-              description="Get in touch with our team."
-            />
-          }
-        />
+        <Route path="/contact" element={<><Contact /><Footer /></>} />
 
-        <Route
-          path="/blogs"
-          element={
-            <PlaceholderPage
-              title="Our Blogs"
-              description="Explore insights, ideas and inspiration."
-            />
-          }
-        />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:slug" element={<BlogDetails />} />
 
-        <Route
-          path="/projects"
-          element={
-            <PlaceholderPage
-              title="Our Projects"
-              description="Explore our completed work."
-            />
-          }
-        />
+        <Route path="/projects" element={<><Projects /><Footer /></>} />
+        <Route path="/projects/:slug" element={<><ProjectDetails /><Footer /></>} />
 
 
         <Route

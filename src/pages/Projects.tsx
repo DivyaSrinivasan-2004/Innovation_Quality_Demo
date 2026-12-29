@@ -1,5 +1,6 @@
+
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { ArrowUpRight, ArrowDown } from 'lucide-react'
 
 import {
@@ -9,6 +10,7 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 
+import consultationImage from '../assets/ctaBackground.png'
 import Reveal from '../components/Reveal'
 
 import {
@@ -359,86 +361,50 @@ export default function Projects() {
             <LayoutGroup id="portfolio-filters">
 
               <div
-
                 role="group"
                 aria-label="Filter projects by category"
-
-                className="
-                  flex flex-wrap
-                  items-center gap-2
-                  md:gap-3
-                "
-
+                className="grid grid-cols-2 gap-1 rounded-2xl border border-ink/10 bg-linen p-1 sm:inline-flex sm:rounded-full"
               >
+                {projectCategories.map((category) => {
+                  const selected = activeCategory === category
+                  const count = category === 'All'
+                    ? projects.length
+                    : projects.filter(project => project.category === category).length
 
-                {projectCategories.map((category) => (
-
-                  <button
-
-                    key={category}
-
-                    type="button"
-
-                    onClick={() => setActiveCategory(category)}
-
-                    aria-pressed={activeCategory === category}
-
-                    className={`
-                      relative isolate overflow-hidden
-                      border border-ink/35
-                      px-4 py-3
-                      text-xs font-semibold
-                      transition-colors duration-300
-                      sm:px-6
-                      ${
-                        activeCategory === category
-                          ? 'text-paper border-ink'
-                          : 'text-ink hover:border-ink hover:bg-linen'
-                      }
-                    `}
-
-                  >
-
-                    {/* MOVING ACTIVE BACKGROUND */}
-
-                    {activeCategory === category && (
-
-                      <motion.span
-
-                        layoutId={
-                          reduceMotion
-                            ? undefined
-                            : 'active-portfolio-filter'
-                        }
-
-                        aria-hidden="true"
-
-                        initial={false}
-
-                        className="
-                          absolute inset-0
-                          -z-10 bg-ink
-                        "
-
-                        transition={{
-                          duration: reduceMotion ? 0 : 0.4,
-                          ease,
-                        }}
-
-                      />
-
-                    )}
-
-                    <span className="relative z-10">
-
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => setActiveCategory(category)}
+                      aria-pressed={selected}
+                      className={`
+                        relative isolate inline-flex min-h-11 cursor-pointer items-center
+                        justify-center gap-2 rounded-xl px-2 text-xs font-semibold
+                        transition-colors duration-200 motion-reduce:transition-none
+                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink
+                        sm:rounded-full sm:px-4 lg:gap-3 lg:px-6 lg:text-sm
+                        ${selected ? 'text-paper' : 'text-ink hover:bg-paper'}
+                      `}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId={reduceMotion ? undefined : 'active-portfolio-filter'}
+                          aria-hidden="true"
+                          initial={false}
+                          className="absolute inset-0 -z-10 rounded-[inherit] bg-ink shadow-sm"
+                          transition={{ duration: reduceMotion ? 0 : 0.3, ease }}
+                        />
+                      )}
                       {category}
-
-                    </span>
-
-                  </button>
-
-                ))}
-
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums ${selected ? 'bg-paper/15 text-paper' : 'bg-ink/5 text-muted'}`}
+                      >
+                        <span className="sr-only">Projects in category </span>
+                        {count}
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
 
             </LayoutGroup>
@@ -793,34 +759,20 @@ export default function Projects() {
         className="
           relative isolate overflow-hidden
           border-t border-ink/10
-          bg-stone/30
+          bg-ink
           py-16 md:py-24 lg:py-28
         "
 
       >
 
-        {/* ANIMATED ARCHITECTURAL PATTERN */}
-
-        <ConsultationLinework />
-
-
-        {/* SUBTLE BACKGROUND GRADIENT */}
-
-        <div
-
-          aria-hidden="true"
-
-          className="
-            pointer-events-none
-            absolute inset-0
-            bg-linear-to-r
-            from-paper/80
-            via-transparent
-            to-transparent
-          "
-
+        <img
+          src={consultationImage}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-
+        <ConsultationLinework />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#171A14]/70" />
 
         <div className="site-container relative z-10">
 
@@ -837,13 +789,13 @@ export default function Projects() {
   mb-6 flex items-center justify-center gap-3
   text-[10px] font-semibold
   uppercase tracking-[0.25em]
-  text-muted
+  text-paper/90
 "
               >
 
                 <span
                   aria-hidden="true"
-                  className="h-px w-8 bg-muted"
+                  className="h-px w-8 bg-paper/80"
                 />
 
                 Start a Conversation
@@ -870,14 +822,14 @@ export default function Projects() {
                   text-[clamp(3rem,6.5vw,7rem)]
                   leading-[1.04]
                   tracking-[-0.05em]
-                  text-ink
+                  text-paper
                 "
 
               >
 
                 What would you
 
-                <span className="block italic text-muted">
+                <span className="block italic text-paper/90">
 
                   like to transform?
 
@@ -897,7 +849,7 @@ export default function Projects() {
                 className="
   mx-auto mt-6 max-w-xl
   text-sm leading-[1.9]
-  text-muted md:text-base
+  text-paper/90 md:text-base
 "
               >
 
@@ -932,12 +884,12 @@ export default function Projects() {
                   className="
                     group inline-flex
                     items-center justify-between
-                    gap-8 border border-ink
-                    bg-ink px-6 py-4
+                    gap-8 border border-paper
+                    bg-paper px-6 py-4
                     text-xs font-semibold
-                    text-paper
+                    text-ink
                     transition-colors duration-500
-                    hover:bg-transparent
+                    hover:bg-paper/90
                     hover:text-ink
                     sm:text-sm
                   "
@@ -972,14 +924,14 @@ export default function Projects() {
                   className="
                     group inline-flex
                     items-center justify-between
-                    gap-8 border border-ink/60
+                    gap-8 border border-paper/60
                     bg-transparent px-6 py-4
                     text-xs font-semibold
-                    text-ink
+                    text-paper
                     transition-colors duration-500
-                    hover:border-ink
-                    hover:bg-ink
-                    hover:text-paper
+                    hover:border-paper
+                    hover:bg-paper
+                    hover:text-ink
                     sm:text-sm
                   "
 

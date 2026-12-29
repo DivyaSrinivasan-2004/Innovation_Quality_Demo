@@ -156,8 +156,8 @@ export const projects: Project[] = [
     relevantServices: [
       'construction',
       'civil-works',
-      'painting',
-      'interiors',
+      'interior-exterior-painting',
+      'interior-works',
     ],
   },
 
@@ -215,9 +215,9 @@ export const projects: Project[] = [
     ],
 
     relevantServices: [
-      'interiors',
+      'interior-works',
       'texture-finishes',
-      'decorative-paintings',
+      'decorative-painting',
       'modular-kitchens-wardrobes',
     ],
   },
@@ -279,7 +279,7 @@ export const projects: Project[] = [
       'construction',
       'civil-works',
       'metal-coatings',
-      'painting',
+      'interior-exterior-painting',
     ],
   },
 
@@ -337,10 +337,10 @@ export const projects: Project[] = [
     ],
 
     relevantServices: [
-      'pool-maintenance',
+      'PoolMaintenanceImage',
       'waterproofing',
       'civil-works',
-      'painting',
+      'interior-exterior-painting',
     ],
   },
 
@@ -399,8 +399,8 @@ export const projects: Project[] = [
 
     relevantServices: [
       'modular-kitchens-wardrobes',
-      'interiors',
-      'painting',
+      'interior-works',
+      'interior-exterior-painting',
       'texture-finishes',
     ],
   },
