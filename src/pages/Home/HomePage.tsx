@@ -41,7 +41,7 @@ const heroSlides = [
 // SCROLL REVEAL COMPONENT
 // ==========================================
 
-interface RevealProps {
+interface RevealProps { 
     children: ReactNode;
     delay?: number;
     className?: string;
@@ -272,67 +272,6 @@ function PortfolioProjects({
         </>
     );
 }
-
-function CountUpNumber({ value }: { value: number }) {
-    const [count, setCount] = useState(0);
-    const numberRef = useRef<HTMLSpanElement>(null);
-
-    useEffect(() => {
-        const element = numberRef.current;
-        if (!element) return;
-
-        let animationFrame: number;
-        let started = false;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting && !started) {
-                    started = true;
-
-                    const duration = 1800;
-                    const startTime = performance.now();
-
-                    const animate = (currentTime: number) => {
-                        const progress = Math.min(
-                            (currentTime - startTime) / duration,
-                            1
-                        );
-
-                        // Smooth ease-out animation
-                        const easedProgress = 1 - Math.pow(1 - progress, 4);
-
-                        setCount(Math.floor(easedProgress * value));
-
-                        if (progress < 1) {
-                            animationFrame = requestAnimationFrame(animate);
-                        } else {
-                            setCount(value);
-                        }
-                    };
-
-                    animationFrame = requestAnimationFrame(animate);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.5 }
-        );
-
-        observer.observe(element);
-
-        return () => {
-            observer.disconnect();
-            cancelAnimationFrame(animationFrame);
-        };
-    }, [value]);
-
-    return (
-        <span ref={numberRef}>
-            {String(count).padStart(2, "0")}
-        </span>
-    );
-}
-
-
 
 // ==========================================
 // HOMEPAGE
