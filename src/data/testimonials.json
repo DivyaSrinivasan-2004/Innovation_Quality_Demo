@@ -1,0 +1,30 @@
+
+[
+  {
+    "id": 1,
+    "name": "Arun M.",
+    "role": "Painting",
+    "quote": "Knowing which rooms would be worked on each day made it easier to plan around the painting.",
+    "initials": "AM",
+    "rating": 5,
+    "isDemo": true
+  },
+  {
+    "id": 2,
+    "name": "Priya R.",
+    "role": "Interior Works",
+    "quote": "The interior finishes came together beautifully. The team paid attention to every little detail.",
+    "initials": "PR",
+    "rating": 5,
+    "isDemo": true
+  },
+  {
+    "id": 3,
+    "name": "Karthik S.",
+    "role": "Construction",
+    "quote": "The entire process felt organised, from the initial planning to the final finishing work.",
+    "initials": "KS",
+    "rating": 5,
+    "isDemo": true
+  }
+]
