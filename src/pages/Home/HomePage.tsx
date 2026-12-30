@@ -8,7 +8,6 @@ import architecturalSketch from "../../assets/architectural-sketch.png";
 import ProcessReveal from "../../components/ProcessReveal";
 import StartConversation from "./StartConversation";
 
-import EnquiryModal from "../../components/EnquiryModal";
 import Footer from "./Footer";
 
 import {
@@ -1267,7 +1266,6 @@ function HomePage() {
 
             {/* Footer */}
             <Footer />
-            <EnquiryModal />
             {/* Floating WhatsApp Button */}
             <a
                 href="https://wa.me/91XXXXXXXXXX"

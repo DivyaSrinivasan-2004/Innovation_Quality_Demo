@@ -13,8 +13,7 @@ import type {
   EnquiryResponse,
 } from '../data/services/enquiryService'
 
-const STORAGE_KEY = 'iq:enquiry-modal:last-shown'
-const OPEN_DELAY = 1500
+const OPEN_DELAY = 3000
 const ease = [0.22, 1, 0.36, 1] as const
 
 // This popup is intentionally demo-only for now. Do not send real enquiries
@@ -92,27 +91,6 @@ function validate(values: FormValues): Errors {
     errors.privacyAccepted = 'Please acknowledge the Privacy Policy.'
   }
   return errors
-}
-
-// Module fallback prevents repeat openings during this SPA visit
-// when browser storage is unavailable. No personal data is stored.
-let lastShown = ''
-function hasShown() {
-  const today = new Date().toDateString()
-  if (lastShown === today) return true
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === today
-  } catch {
-    return false
-  }
-}
-function markShown() {
-  lastShown = new Date().toDateString()
-  try {
-    window.localStorage.setItem(STORAGE_KEY, lastShown)
-  } catch {
-    // Browser storage may be unavailable; keep the in-memory fallback.
-  }
 }
 
 function FieldGroup({ name, label, error, children, className = '' }: {
@@ -475,13 +453,7 @@ export default function EnquiryModal() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    if (hasShown()) return
-    const timer = window.setTimeout(() => {
-      if (!hasShown()) {
-        markShown()
-        setOpen(true)
-      }
-    }, OPEN_DELAY)
+    const timer = window.setTimeout(() => setOpen(true), OPEN_DELAY)
     return () => window.clearTimeout(timer)
   }, [])
 

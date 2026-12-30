@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router";
 import { useEffect } from "react";
 
+import EnquiryModal from "../components/EnquiryModal";
 import Header from "../components/navigation/Header";
 
 function MainLayout() {
@@ -18,6 +19,7 @@ function MainLayout() {
     <>
       <Header />
       <Outlet />
+      <EnquiryModal />
     </>
   );
 }
